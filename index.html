@@ -2,237 +2,370 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suma y resta de números enteros</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f0f4f8;
-            padding: 20px;
-        }
+<title>Suma de números enteros</title>
 
-        h1 {
-            color: #234;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .contenedor {
-            background: white;
-            max-width: 850px;
-            margin: auto;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #ccc;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #edf3fa;
+    margin: 0;
+    padding: 1vh 2vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        input {
-            width: 100px;
-            padding: 10px;
-            font-size: 18px;
-            text-align: center;
-            margin: 10px;
-        }
+.contenedor {
+    background: white;
+    width: 100%;
+    max-width: 1500px;
+    height: 98vh;
+    padding: 2vh 2vw;
+    border-radius: 18px;
+    box-shadow: 0 3px 15px #bbb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
 
-        button {
-            padding: 12px 25px;
-            background-color: #2878c8;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            margin: 10px;
-        }
+h1 {
+    font-size: clamp(24px, 3vw, 42px);
+    color: #234;
+    margin: 0 0 1vh;
+}
 
-        button:hover {
-            background-color: #155a9c;
-        }
+.instrucciones {
+    font-size: clamp(14px, 1.5vw, 20px);
+    margin: 0 0 1vh;
+}
 
-        .resultado {
-            margin-top: 25px;
-            font-size: 22px;
-            font-weight: bold;
-        }
+.entrada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
 
-        .circulos {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 5px;
-            margin: 15px auto 25px;
-            max-width: 750px;
-        }
+.campo {
+    font-size: clamp(16px, 1.7vw, 23px);
+}
 
-        .circulo {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+input {
+    width: clamp(90px, 10vw, 140px);
+    padding: 10px;
+    font-size: clamp(20px, 2vw, 28px);
+    text-align: center;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+}
 
-        .positivo {
-            background-color: red;
-        }
+.botones {
+    margin: 1vh 0;
+}
 
-        .negativo {
-            background-color: blue;
-        }
+button {
+    padding: 12px 30px;
+    margin: 5px;
+    font-size: clamp(16px, 1.5vw, 22px);
+    border: none;
+    border-radius: 8px;
+    background: #2878c8;
+    color: white;
+    cursor: pointer;
+}
 
-        .error {
-            color: red;
-            font-size: 16px;
-        }
+button:hover {
+    background: #155a9c;
+}
 
-        .grupo {
-            border-bottom: 1px solid #ddd;
-            padding: 15px 0;
-        }
-    </style>
+button.borrar {
+    background: #777;
+}
+
+.error {
+    color: red;
+    font-size: 17px;
+    margin: 0;
+}
+
+.zona {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.grupo {
+    border-top: 1px solid #ddd;
+    padding: 1vh 0;
+}
+
+h2 {
+    font-size: clamp(19px, 2vw, 27px);
+    margin: 0 0 1vh;
+}
+
+.circulos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: clamp(3px, 0.45vw, 7px);
+    min-height: 35px;
+    max-height: 15vh;
+    overflow-y: auto;
+}
+
+.circulo {
+    width: clamp(13px, 1.3vw, 19px);
+    height: clamp(13px, 1.3vw, 19px);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.positivo {
+    background: #ed3030;
+}
+
+.negativo {
+    background: #1765d1;
+}
+
+.resultado {
+    background: #edf3fa;
+    border: 3px solid #2878c8;
+    border-radius: 12px;
+    padding: 1vh;
+    margin-top: 1vh;
+}
+
+.resultado h2 {
+    font-size: clamp(22px, 2.5vw, 34px);
+}
+
+#operacion {
+    font-size: clamp(25px, 3vw, 42px);
+    font-weight: bold;
+    margin: 5px;
+}
+
+#circulosResultado {
+    max-height: 13vh;
+}
+
+.leyenda {
+    font-size: clamp(13px, 1.2vw, 17px);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 1vh;
+}
+
+.leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+@media (max-height: 650px) {
+    .contenedor {
+        padding: 1vh 2vw;
+    }
+
+    .grupo {
+        padding: 0.5vh 0;
+    }
+
+    h1 {
+        margin-bottom: 0.5vh;
+    }
+
+    .resultado {
+        padding: 0.5vh;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <div class="contenedor">
 
-    <h1>Suma y resta de números enteros</h1>
+    <header>
+        <h1>SUMA DE NÚMEROS ENTEROS</h1>
 
-    <p>
-        Introduce dos números enteros.
-        Utiliza el signo - para los negativos
-        y el signo + o ningún signo para los positivos.
-    </p>
+        <p class="instrucciones">
+            Introduce dos números enteros positivos o negativos.
+        </p>
 
-    <div>
-        <label for="numero1">Primer número:</label>
-        <input type="text" id="numero1" placeholder="Ej. -5">
-    </div>
+        <div class="entrada">
 
-    <div>
-        <label for="numero2">Segundo número:</label>
-        <input type="text" id="numero2" placeholder="Ej. +3">
-    </div>
+            <div class="campo">
+                Primer número:
+                <input type="text" id="numero1"
+                       placeholder="Ej. -5">
+            </div>
 
-    <button onclick="calcular()">Calcular</button>
-    <button onclick="limpiar()">Borrar</button>
+            <div class="campo">
+                Segundo número:
+                <input type="text" id="numero2"
+                       placeholder="Ej. +3">
+            </div>
 
-    <p id="error" class="error"></p>
+        </div>
 
-    <div class="grupo">
-        <h3>Primer número</h3>
-        <div id="circulos1" class="circulos"></div>
-    </div>
+        <div class="botones">
+            <button onclick="calcular()">CALCULAR</button>
+            <button class="borrar" onclick="limpiar()">BORRAR</button>
+        </div>
 
-    <div class="grupo">
-        <h3>Segundo número</h3>
-        <div id="circulos2" class="circulos"></div>
-    </div>
+        <p id="error" class="error"></p>
+    </header>
 
-    <div class="resultado">
-        <p>Resultado:</p>
-        <p id="operacion"></p>
-        <div id="circulosResultado" class="circulos"></div>
-    </div>
+    <main class="zona">
+
+        <section class="grupo">
+            <h2>PRIMER NÚMERO</h2>
+            <div id="circulos1" class="circulos"></div>
+        </section>
+
+        <section class="grupo">
+            <h2>SEGUNDO NÚMERO</h2>
+            <div id="circulos2" class="circulos"></div>
+        </section>
+
+        <section class="resultado">
+            <h2>RESULTADO</h2>
+            <p id="operacion">Introduce los dos números</p>
+            <div id="circulosResultado" class="circulos"></div>
+        </section>
+
+    </main>
+
+    <footer class="leyenda">
+        <span>
+            <i class="circulo positivo"></i>
+            Positivos
+        </span>
+
+        <span>
+            <i class="circulo negativo"></i>
+            Negativos
+        </span>
+    </footer>
 
 </div>
 
 <script>
 
-    // Comprueba que el número introducido sea un entero válido.
-    function leerNumero(id) {
-        const texto = document.getElementById(id).value.trim();
+function leerNumero(id) {
 
-        if (!/^[+-]?\d+$/.test(texto)) {
-            return null;
-        }
+    const texto = document.getElementById(id).value.trim();
 
-        const numero = Number(texto);
-
-        if (!Number.isSafeInteger(numero)) {
-            return null;
-        }
-
-        return numero;
+    if (!/^[+-]?\d+$/.test(texto)) {
+        return null;
     }
 
-    // Dibuja tantos círculos como indique el valor absoluto.
-    function dibujarCirculos(numero, elemento) {
+    const numero = Number(texto);
 
-        elemento.innerHTML = "";
-
-        const cantidad = Math.abs(numero);
-
-        const color = numero < 0 ? "negativo" : "positivo";
-
-        for (let i = 0; i < cantidad; i++) {
-
-            const circulo = document.createElement("span");
-
-            circulo.className = "circulo " + color;
-
-            elemento.appendChild(circulo);
-        }
-
-        if (cantidad === 0) {
-            elemento.textContent = "0 (sin círculos)";
-        }
+    if (!Number.isSafeInteger(numero)) {
+        return null;
     }
 
-    // Calcula la suma de los dos números enteros.
-    function calcular() {
+    return numero;
+}
 
-        const n1 = leerNumero("numero1");
-        const n2 = leerNumero("numero2");
+function dibujarCirculos(numero, elemento) {
 
-        const error = document.getElementById("error");
+    elemento.innerHTML = "";
 
-        error.textContent = "";
+    const cantidad = Math.abs(numero);
 
-        if (n1 === null || n2 === null) {
-            error.textContent =
-                "Introduce dos números enteros válidos.";
-            return;
-        }
+    const color = numero < 0 ? "negativo" : "positivo";
 
-        // Representación de los dos números.
-        dibujarCirculos(
-            n1,
-            document.getElementById("circulos1")
-        );
+    for (let i = 0; i < cantidad; i++) {
 
-        dibujarCirculos(
-            n2,
-            document.getElementById("circulos2")
-        );
+        const circulo = document.createElement("span");
 
-        // Calculamos el resultado de la operación.
-        const resultado = n1 + n2;
+        circulo.className = "circulo " + color;
 
-        // Mostramos el resultado numérico.
-        document.getElementById("operacion").textContent =
-            n1 + " + (" + n2 + ") = " + resultado;
-
-        // Representamos el resultado con círculos.
-        dibujarCirculos(
-            resultado,
-            document.getElementById("circulosResultado")
-        );
+        elemento.appendChild(circulo);
     }
 
-    // Limpia todos los campos y resultados.
-    function limpiar() {
-
-        document.getElementById("numero1").value = "";
-        document.getElementById("numero2").value = "";
-
-        document.getElementById("circulos1").innerHTML = "";
-        document.getElementById("circulos2").innerHTML = "";
-        document.getElementById("circulosResultado").innerHTML = "";
-
-        document.getElementById("operacion").textContent = "";
-        document.getElementById("error").textContent = "";
+    if (cantidad === 0) {
+        elemento.textContent = "0 (sin círculos)";
     }
+}
+
+function calcular() {
+
+    const n1 = leerNumero("numero1");
+    const n2 = leerNumero("numero2");
+
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    if (n1 === null || n2 === null) {
+        error.textContent =
+            "Por favor, introduce dos números enteros válidos.";
+        return;
+    }
+
+    dibujarCirculos(
+        n1,
+        document.getElementById("circulos1")
+    );
+
+    dibujarCirculos(
+        n2,
+        document.getElementById("circulos2")
+    );
+
+    const resultado = n1 + n2;
+
+    document.getElementById("operacion").textContent =
+        n1 + " + (" + n2 + ") = " + resultado;
+
+    dibujarCirculos(
+        resultado,
+        document.getElementById("circulosResultado")
+    );
+}
+
+function limpiar() {
+
+    document.getElementById("numero1").value = "";
+    document.getElementById("numero2").value = "";
+
+    document.getElementById("circulos1").innerHTML = "";
+    document.getElementById("circulos2").innerHTML = "";
+    document.getElementById("circulosResultado").innerHTML = "";
+
+    document.getElementById("operacion").textContent =
+        "Introduce los dos números";
+
+    document.getElementById("error").textContent = "";
+}
+
+// Permite calcular pulsando la tecla INTRO.
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        calcular();
+    }
+});
 
 </script>
 
