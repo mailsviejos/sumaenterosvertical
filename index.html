@@ -211,7 +211,7 @@
 
         // Mostramos el resultado numérico.
         document.getElementById("operacion").textContent =
-            n1 + " + (" + n2 + ") = " + resultado;
+            n1 + (n2 < 0 ? "" : "+") + n2 + " = " + resultado;
 
         // Representamos el resultado con círculos.
         dibujarCirculos(
